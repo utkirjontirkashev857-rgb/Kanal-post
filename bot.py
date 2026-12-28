@@ -1,0 +1,60 @@
+import json, os, subprocess, sys, datetime, urllib.request, urllib.error
+
+TOKEN = os.environ["BOT_TOKEN"]
+CHANNEL = os.environ["CHANNEL_ID"]
+
+# GitHub jadvali (UTC) -> post raqami
+SCHEDULE = {"0 2 * * *": 1, "0 4 * * *": 2, "0 6 * * *": 3,
+            "0 9 * * *": 4, "0 12 * * *": 5}
+
+
+def call(method, data):
+    req = urllib.request.Request(
+        f"https://api.telegram.org/bot{TOKEN}/{method}",
+        data=json.dumps(data).encode(),
+        headers={"Content-Type": "application/json"})
+    try:
+        urllib.request.urlopen(req, timeout=30)
+    except urllib.error.HTTPError as e:
+        sys.exit(f"Telegram xatosi: {e.read().decode()}")
+
+
+def main():
+    num = SCHEDULE.get(os.environ.get("SCHEDULE", "")) or int(os.environ.get("POST") or 1)
+    with open("postlar.json", encoding="utf-8") as f:
+        days = json.load(f)
+    today = (datetime.datetime.utcnow() + datetime.timedelta(hours=5)).date()
+    day = days[today.toordinal() % len(days)]
+
+    if today.weekday() == 6:
+        return  # yakshanba kuni post yo‘q
+    if num == 1:
+        base = f"saralangan/{today:%Y-%m}/{today:%m-%d}"
+        if not os.path.exists(base + ".jpg"):
+            return  # muddat tugagan
+        subprocess.run(["curl", "-sS", "--fail-with-body",
+                        "-F", f"chat_id={CHANNEL}", "-F", f"photo=@{base}.jpg",
+                        "-F", f"caption=<{base}.txt",
+                        f"https://api.telegram.org/bot{TOKEN}/sendPhoto"], check=True)
+    elif num == 2:
+        call("sendMessage", {"chat_id": CHANNEL, "text": day["talim"]})
+    else:
+        with open("testlar.json", encoding="utf-8") as f:
+            tests = json.load(f).get(str(today))
+        if not tests:
+            return  # yakshanba yoki muddat tugagan
+        q = tests[num - 3]
+        # variantlar[0] doim to'g'ri javob; bot ularni aralashtiradi
+        options = q["variantlar"]
+        shift = (today.toordinal() + num) % len(options)
+        mixed = options[shift:] + options[:shift]
+        call("sendPoll", {
+            "chat_id": CHANNEL,
+            "question": f'{q["fan"]}: {q["savol"]}',
+            "options": [{"text": o} for o in mixed],
+            "type": "quiz",
+            "correct_option_ids": [mixed.index(options[0])],
+        })
+
+
+main()

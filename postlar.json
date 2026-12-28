@@ -1,0 +1,110 @@
+[
+  {
+    "tong": "🌞 Xayrli tong, aziz öquvçilar va ustozlar! Bugungi kuningiz yangi bilim va yutuqlarga boy bölsin.",
+    "talim": "📚 Kun maslahati: har kuni kamida 20 daqiqa kitob öqing. Bir oyda bu 10 soatlik mutolaa böladi!",
+    "testlar": [
+      {
+        "fan": "Matematika",
+        "savol": "15 × 12 neçaga teng?",
+        "variantlar": [
+          "180",
+          "170",
+          "160",
+          "190"
+        ]
+      },
+      {
+        "fan": "Ona tili",
+        "savol": "Özbek lotin alifbosida neçta harf bor (tutuq belgisisiz)?",
+        "variantlar": [
+          "28",
+          "26",
+          "32",
+          "35"
+        ]
+      },
+      {
+        "fan": "Tarix",
+        "savol": "Özbekiston mustaqilligi qaysi yili e’lon qilingan?",
+        "variantlar": [
+          "1991",
+          "1990",
+          "1992",
+          "1989"
+        ]
+      }
+    ]
+  },
+  {
+    "tong": "☀️ Xayrli tong! Bugun keçagidan bir qadam oldinga yuramiz.",
+    "talim": "🎓 Çet tili kelajakda köp imkoniyat oçadi. Har kuni 5 ta yangi söz yodlang va ularni gapda işlating.",
+    "testlar": [
+      {
+        "fan": "Biologiya",
+        "savol": "Ösimliklar fotosintezda qaysi gazni yutadi?",
+        "variantlar": [
+          "Karbonat angidrid",
+          "Kislorod",
+          "Azot",
+          "Vodorod"
+        ]
+      },
+      {
+        "fan": "Ingliz tili",
+        "savol": "\"Go\" fe’lining ötgan zamon şakli qaysi?",
+        "variantlar": [
+          "went",
+          "goed",
+          "gone",
+          "going"
+        ]
+      },
+      {
+        "fan": "Geografiya",
+        "savol": "Özbekistonning poytaxti qaysi şahar?",
+        "variantlar": [
+          "Toşkent",
+          "Samarqand",
+          "Buxoro",
+          "Namangan"
+        ]
+      }
+    ]
+  },
+  {
+    "tong": "🌤 Xayrli tong! Darslaringizga omad, savol berişdan tortinmang.",
+    "talim": "💡 Imtihonga oxirgi keçada emas, har kuni oz-ozdan tayyorlaning. Takrorlaş bilimni mustahkamlaydi.",
+    "testlar": [
+      {
+        "fan": "Fizika",
+        "savol": "Kuçning ölçov birligi nima?",
+        "variantlar": [
+          "Nyuton",
+          "Joul",
+          "Vatt",
+          "Paskal"
+        ]
+      },
+      {
+        "fan": "Kimyo",
+        "savol": "Suvning kimyoviy formulasi qaysi?",
+        "variantlar": [
+          "H2O",
+          "CO2",
+          "O2",
+          "NaCl"
+        ]
+      },
+      {
+        "fan": "Adabiyot",
+        "savol": "\"Xamsa\" asarini özbek tilida kim yozgan?",
+        "variantlar": [
+          "Alişer Navoiy",
+          "Bobur",
+          "Ogahiy",
+          "Furqat"
+        ]
+      }
+    ]
+  }
+]
