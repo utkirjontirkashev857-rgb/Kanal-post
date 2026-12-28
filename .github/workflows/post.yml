@@ -1,0 +1,24 @@
+name: Kanal postlari
+on:
+  schedule:
+    - cron: "0 2 * * *"   # 07:00 Toshkent
+    - cron: "0 4 * * *"   # 09:00
+    - cron: "0 6 * * *"   # 11:00
+    - cron: "0 9 * * *"   # 14:00
+    - cron: "0 12 * * *"  # 17:00
+  workflow_dispatch:
+    inputs:
+      post:
+        description: "Post raqami (1-5)"
+        default: "1"
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python bot.py
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
+          SCHEDULE: ${{ github.event.schedule }}
+          POST: ${{ inputs.post }}
