@@ -1,11 +1,11 @@
-import json, os, subprocess, sys, datetime, urllib.request, urllib.error
+import json, os, random, subprocess, sys, datetime, urllib.request, urllib.error
 
 TOKEN = os.environ["BOT_TOKEN"]
 CHANNEL = os.environ["CHANNEL_ID"]
 
 # GitHub jadvali (UTC) -> post raqami
-SCHEDULE = {"0 2 * * *": 1, "0 4 * * *": 2, "0 6 * * *": 3,
-            "0 9 * * *": 4, "0 12 * * *": 5}
+SCHEDULE = {"0 2 * * *": 1, "0 4 * * *": 3, "0 6 * * *": 2,
+            "0 9 * * *": 4, "0 12 * * *": 5, "30 10 * * *": 6}
 
 
 def call(method, data):
@@ -38,6 +38,11 @@ def main():
                         "--form-string", f"chat_id={CHANNEL}", "-F", f"photo=@{base}.jpg",
                         "--form-string", f"caption={caption}",
                         f"https://api.telegram.org/bot{TOKEN}/sendPhoto"], check=True)
+    elif num == 6:
+        with open("qiziqarli.json", encoding="utf-8") as f:
+            text = json.load(f).get(str(today))
+        if text:
+            call("sendMessage", {"chat_id": CHANNEL, "text": text, "parse_mode": "HTML"})
     elif num == 2:
         with open("talimlar.json", encoding="utf-8") as f:
             text = json.load(f).get(str(today))
@@ -52,8 +57,7 @@ def main():
         q = tests[num - 3]
         # variantlar[0] doim to'g'ri javob; bot ularni aralashtiradi
         options = q["variantlar"]
-        shift = (today.toordinal() + num) % len(options)
-        mixed = options[shift:] + options[:shift]
+        mixed = random.sample(options, len(options))  # tasodifiy tartib
         call("sendPoll", {
             "chat_id": CHANNEL,
             "question": f'{q["fan"]}: {q["savol"]}',
