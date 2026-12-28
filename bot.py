@@ -35,7 +35,7 @@ def main():
         with open("matnlar.json", encoding="utf-8") as f:
             caption = json.load(f).get(str(today), "#Xayrli_tong")
         subprocess.run(["curl", "-sS", "--fail-with-body",
-                        "-F", f"chat_id={CHANNEL}", "-F", f"photo=@{base}.jpg",
+                        "--form-string", f"chat_id={CHANNEL}", "-F", f"photo=@{base}.jpg",
                         "--form-string", f"caption={caption}",
                         f"https://api.telegram.org/bot{TOKEN}/sendPhoto"], check=True)
     elif num == 2:
