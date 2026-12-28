@@ -32,9 +32,11 @@ def main():
         base = f"saralangan/{today:%Y-%m}/{today:%m-%d}"
         if not os.path.exists(base + ".jpg"):
             return  # muddat tugagan
+        with open("matnlar.json", encoding="utf-8") as f:
+            caption = json.load(f).get(str(today), "#Xayrli_tong")
         subprocess.run(["curl", "-sS", "--fail-with-body",
                         "-F", f"chat_id={CHANNEL}", "-F", f"photo=@{base}.jpg",
-                        "-F", f"caption=<{base}.txt",
+                        "--form-string", f"caption={caption}",
                         f"https://api.telegram.org/bot{TOKEN}/sendPhoto"], check=True)
     elif num == 2:
         call("sendMessage", {"chat_id": CHANNEL, "text": day["talim"]})
