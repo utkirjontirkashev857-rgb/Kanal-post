@@ -39,7 +39,11 @@ def main():
                         "--form-string", f"caption={caption}",
                         f"https://api.telegram.org/bot{TOKEN}/sendPhoto"], check=True)
     elif num == 2:
-        call("sendMessage", {"chat_id": CHANNEL, "text": day["talim"]})
+        with open("talimlar.json", encoding="utf-8") as f:
+            text = json.load(f).get(str(today))
+        if not text:
+            return  # muddat tugagan
+        call("sendMessage", {"chat_id": CHANNEL, "text": text})
     else:
         with open("testlar.json", encoding="utf-8") as f:
             tests = json.load(f).get(str(today))
